@@ -34,8 +34,7 @@ kotlin {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
-
+    val composeBom = platform("androidx.compose:compose-bom:2025.12.00")
     implementation(composeBom)
 
     implementation("androidx.activity:activity-compose:1.13.0")
@@ -44,4 +43,3 @@ dependencies {
     implementation("androidx.compose.runtime:runtime")
     implementation("androidx.compose.material3:material3")
 }
-
