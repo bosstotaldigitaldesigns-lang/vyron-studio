@@ -1,6 +1,6 @@
 name: VYRON STUDIO Android Build
 
-on:
+name:
   push:
     branches:
       - main
