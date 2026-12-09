@@ -46,6 +46,18 @@ jobs:
       - name: Build VYRON STUDIO APK
         run: gradle :app:assembleDebug --stacktrace --info
 
+        
+      - name: Verify APK package and signature
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          echo "Checking APK file..."
+          ls -lh "$APK"
+          echo "Checking APK integrity..."
+          unzip -t "$APK"
+          echo "Checking APK signature..."
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK"
+          echo "Checking Android package..."
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | head -n 5
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
